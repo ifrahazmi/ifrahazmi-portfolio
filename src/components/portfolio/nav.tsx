@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Download, Menu, X } from "lucide-react";
+import { Download, Menu, Send, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { navItems, profile } from "./data";
 
@@ -100,6 +100,14 @@ export function Nav() {
             </a>
             <button
               type="button"
+              data-dev-contact="navbar"
+              className="hidden items-center gap-2 rounded-full bg-gradient-to-r from-sky-500 to-indigo-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition-all duration-300 hover:shadow-xl hover:shadow-sky-500/40 sm:inline-flex"
+            >
+              <Send className="h-4 w-4" />
+              Start a project
+            </button>
+            <button
+              type="button"
               onClick={() => setOpen((value) => !value)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
@@ -132,6 +140,15 @@ export function Nav() {
                 <Download className="h-4 w-4" />
                 Download resume
               </a>
+              <button
+                type="button"
+                data-dev-contact="mobile menu"
+                onClick={() => setOpen(false)}
+                className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-sky-500 to-indigo-500 px-3 py-3 text-sm font-semibold text-white"
+              >
+                <Send className="h-4 w-4" />
+                Start a project
+              </button>
             </div>
           </div>
         )}

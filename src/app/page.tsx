@@ -1,3 +1,4 @@
+import Script from "next/script";
 import { Vision } from "@/components/portfolio/about";
 import { Background } from "@/components/portfolio/background";
 import { Contact } from "@/components/portfolio/contact";
@@ -24,6 +25,7 @@ export default function Portfolio() {
         <Contact />
       </main>
       <Footer />
+      <Script src="/embed/dev-contact.js" strategy="afterInteractive" />
     </div>
   );
 }

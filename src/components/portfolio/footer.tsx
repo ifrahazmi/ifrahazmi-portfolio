@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, Send } from "lucide-react";
 import { profile } from "./data";
 
 /** Inline X mark — Font Awesome 6.4 in this project predates the X logo. */
@@ -53,6 +53,15 @@ export function Footer() {
             © {new Date().getFullYear()} — built with Next.js, Tailwind CSS & a lot of Wireshark
           </p>
         </div>
+
+        <button
+          type="button"
+          data-dev-contact="footer"
+          className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-sky-500 to-indigo-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-sky-500/40"
+        >
+          <Send className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+          Start a project
+        </button>
 
         <a
           href="#top"
