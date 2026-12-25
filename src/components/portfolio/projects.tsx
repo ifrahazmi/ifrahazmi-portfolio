@@ -233,6 +233,56 @@ function ProjectVisualPanel({ kind }: { kind: ProjectVisual }) {
 }
 
 function ProjectCover({ project, featured }: { project: Project; featured?: boolean }) {
+  const host = project.links?.[0]?.href.replace(/^https?:\/\//, "").replace(/\/$/, "");
+
+  if (project.image) {
+    return (
+      <div
+        className={cn(
+          "relative flex items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_15%_15%,rgba(56,189,248,0.18),transparent_55%),radial-gradient(circle_at_85%_85%,rgba(168,85,247,0.16),transparent_55%)]",
+          featured
+            ? "border-b border-white/10 p-5 sm:p-8 lg:border-r lg:border-b-0"
+            : "border-b border-white/10 p-3 sm:p-4",
+        )}
+      >
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 opacity-20"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(148,163,184,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.3) 1px, transparent 1px)",
+            backgroundSize: "28px 28px",
+          }}
+        />
+        <div className="relative w-full overflow-hidden rounded-xl border border-white/10 bg-slate-950/85 shadow-[0_18px_50px_-24px_rgba(56,189,248,0.55)] transition-transform duration-700 ease-out group-hover:-translate-y-0.5">
+          <div className="flex items-center gap-2 border-b border-white/10 bg-white/[0.03] px-3 py-2">
+            <WindowDots />
+            <span className="font-mono-ui ml-1 truncate rounded-md border border-white/5 bg-slate-900/60 px-2 py-0.5 text-[0.55rem] text-slate-400">
+              {host ?? project.title}
+            </span>
+          </div>
+          <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-950">
+            <Image
+              src={project.image}
+              alt=""
+              aria-hidden
+              fill
+              sizes={featured ? "(min-width: 1024px) 560px, 100vw" : "(min-width: 1024px) 520px, 100vw"}
+              className="scale-110 object-cover opacity-45 blur-2xl"
+            />
+            <Image
+              src={project.image}
+              alt={project.imageAlt ?? project.title}
+              fill
+              sizes={featured ? "(min-width: 1024px) 560px, 100vw" : "(min-width: 1024px) 520px, 100vw"}
+              className="object-contain"
+            />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div
       className={cn(
@@ -242,21 +292,7 @@ function ProjectCover({ project, featured }: { project: Project; featured?: bool
           : "aspect-[16/9] border-b border-white/10",
       )}
     >
-      {project.image ? (
-        <>
-          <Image
-            src={project.image}
-            alt={project.imageAlt ?? project.title}
-            fill
-            sizes={featured ? "(min-width: 1024px) 560px, 100vw" : "(min-width: 1024px) 520px, 100vw"}
-            className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05070f] via-transparent to-transparent"
-          />
-        </>
-      ) : project.visual ? (
+      {project.visual ? (
         <ProjectVisualPanel kind={project.visual} />
       ) : (
         <div className="grid h-full w-full place-items-center bg-gradient-to-br from-sky-400/15 to-indigo-500/5">
