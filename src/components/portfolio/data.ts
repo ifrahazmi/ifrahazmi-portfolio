@@ -210,22 +210,170 @@ export const experiences: ExperienceRole[] = [
   },
 ];
 
+export type ProjectLink = {
+  label: string;
+  href: string;
+  icon?: "external" | "code";
+};
+
+export type ProjectVisual = "inbox" | "bridge" | "router" | "terminal" | "wireless" | "telemetry";
+
 export type Project = {
   title: string;
   subtitle: string;
-  kind: "Work" | "Independent";
+  kind: "Work" | "Self-built";
   icon: string;
   blurb: string;
   points: string[];
   tags: string[];
+  status?: string;
+  featured?: boolean;
+  image?: string;
+  imageAlt?: string;
+  visual?: ProjectVisual;
+  links?: ProjectLink[];
+  demo?: boolean;
 };
 
 export const projects: Project[] = [
+  {
+    title: "HikmahSphere",
+    subtitle: "Islamic digital platform · React, Express, MongoDB",
+    kind: "Self-built",
+    icon: "moon",
+    status: "Live",
+    featured: true,
+    image: "/projects/hikmahsphere.jpg",
+    imageAlt: "HikmahSphere home page with prayer times and the hero section",
+    blurb:
+      "A free, ad-free platform that brings daily worship into one calm place — prayer times, Qibla, Quran with tafsir, dhikr, zakat, community and Hajj guidance.",
+    points: [
+      "Prayer times with multiple calculation methods, live Qibla compass, mosque finder and Adhan push alerts.",
+      "Quran reader with Indo-Pak script, audio, bookmarks, search and tafsir; a dhikr library with an online tasbih.",
+      "Zakat calculator with role-gated fund ledgers, Maktab sponsorship, community forums, events and Islamic quizzes.",
+      "Full-stack PWA with JWT roles, FCM notifications, English, Arabic and Urdu support, Docker and PM2 deploy scripts.",
+    ],
+    tags: ["React 18", "TypeScript", "Express 5", "MongoDB", "Redis", "PWA"],
+    links: [
+      { label: "Visit hikmahsphere.site", href: "https://hikmahsphere.site", icon: "external" },
+      { label: "View source", href: "https://github.com/ifrahazmi/HikmahSphere", icon: "code" },
+    ],
+  },
+  {
+    title: "NexMessage",
+    subtitle: "Self-hosted email, workspace & AI platform",
+    kind: "Self-built",
+    icon: "mail",
+    status: "Self-hosted",
+    visual: "inbox",
+    blurb:
+      "A sovereign alternative to Google Workspace and Microsoft 365 — webmail, cloud drive, calendar, booking, backups and an AI assistant in one self-hosted stack.",
+    points: [
+      "Runs on Cloudflare D1, PostgreSQL and MySQL from one schema, with synchronized migrations and triggers.",
+      "Unlimited inbound mail through Cloudflare Email Workers, plus free outbound delivery through Resend and Brevo.",
+      "Dedicated per-user SMTP relay for Apple Mail, Outlook, Thunderbird and mobile clients.",
+      "Multi-tier licensing, whitelabel branding, spam protection and a super-admin control plane with backups.",
+    ],
+    tags: ["TypeScript", "Cloudflare Workers", "D1 · Postgres · MySQL", "Drizzle ORM", "SMTP", "Docker"],
+    demo: true,
+  },
+  {
+    title: "NexBridge",
+    subtitle: "WhatsApp API & AI automation gateway",
+    kind: "Self-built",
+    icon: "message-circle",
+    status: "Self-hosted",
+    visual: "bridge",
+    blurb:
+      "A self-hosted WhatsApp gateway that connects any number to your backend, then answers customers with an AI agent grounded in your own business documents.",
+    points: [
+      "Dual engine: Baileys for low-RAM high-density sessions and WhatsApp-Web.js for browser-grade fidelity.",
+      "RAG knowledge base ingests PDF, DOCX, Markdown, CSV and JSON, with persona control and human handoff rules.",
+      "Routes across Gemini, OpenAI, Claude, Groq, DeepSeek, Ollama and OpenRouter through one gateway.",
+      "Team inbox, scheduled campaigns, HMAC-signed webhooks, scoped RBAC keys and an MCP server with 52 tools.",
+    ],
+    tags: ["NestJS", "React 19", "TypeScript", "RAG", "MCP", "Docker"],
+    demo: true,
+  },
+  {
+    title: "NexModel",
+    subtitle: "Smart free LLM router & AI gateway",
+    kind: "Self-built",
+    icon: "route",
+    status: "Self-hosted",
+    visual: "router",
+    blurb:
+      "One OpenAI-compatible endpoint in front of dozens of model providers — with smart fallback, provider cooldowns and a live dashboard for every request.",
+    points: [
+      "Pools free and commercial tiers from Google AI Studio, Groq, Cerebras, AWS Bedrock Mantle, DeepSeek, Ollama, Cloudflare Workers AI and more.",
+      "Classifies provider errors and cools down failing routes, then retries on the next best model automatically.",
+      "Zero-config Docker sidecar mesh with Redis, OmniRoute, QwenGate and CLIProxyAPI.",
+      "Redacted, persisted logs with real-time throughput, quota and latency views in a React 19 dashboard.",
+    ],
+    tags: ["TypeScript", "Node.js", "Express", "SQLite", "React 19", "Docker"],
+    demo: true,
+  },
+  {
+    title: "Zell-Fresh",
+    subtitle: "Seafood commerce with AI freshness checks",
+    kind: "Self-built",
+    icon: "fish",
+    status: "Live",
+    image: "/projects/zell-fresh.jpg",
+    imageAlt: "Zell Fresh homepage with fresh fish, chicken and mutton delivery",
+    blurb:
+      "A full-stack shop built for a family seafood business: buyers order fresh catch, sellers manage stock and orders, and AI checks freshness for every listing.",
+    points: [
+      "Gemini 2.5 Flash Vision scores each product photo on colour, texture, clarity and eyes, then gives storage advice.",
+      "Recipe suggestions are generated for every product and matched to YouTube tutorials automatically.",
+      "Buyer and seller dashboards with JWT roles, Cloudinary uploads, cart, checkout, order tracking and sales charts.",
+    ],
+    tags: ["React 19", "Vite", "Express 5", "MongoDB", "Gemini Vision", "Cloudinary"],
+    links: [{ label: "Visit zell-fresh.vercel.app", href: "https://zell-fresh.vercel.app", icon: "external" }],
+  },
+  {
+    title: "AI Expense Manager",
+    subtitle: "Gmail-to-dashboard personal finance tracker",
+    kind: "Self-built",
+    icon: "wallet",
+    status: "Live",
+    image: "/projects/expense-manager.jpg",
+    imageAlt: "AI Expense Manager dashboard with spending charts, budgets and transactions",
+    blurb:
+      "A personal finance dashboard that reads bank alert emails, extracts every transaction with an LLM and keeps spending, budgets and EMIs current without manual entry.",
+    points: [
+      "Gmail ingestion with Gemini and Groq structured extraction, Zod validation and a low-confidence review queue.",
+      "Credit card bill payments are excluded from spend and EMI purchases are spread across their tenure.",
+      "Budget overages carry forward month to month with a visual ledger; category and daily spend charts update on their own.",
+      "Next.js 16 App Router, Prisma 7, PostgreSQL and NextAuth v5, with a custom Gemini sidecar for free-tier inference.",
+    ],
+    tags: ["Next.js 16", "TypeScript", "PostgreSQL", "Prisma", "NextAuth v5", "Tailwind CSS 4"],
+    links: [{ label: "Open app.hikmahsphere.site", href: "https://app.hikmahsphere.site", icon: "external" }],
+  },
+  {
+    title: "Sentinel — AI SRE Agent",
+    subtitle: "Autonomous SRE on Linux · Telegram ChatOps",
+    kind: "Self-built",
+    icon: "bot",
+    status: "Self-hosted",
+    visual: "terminal",
+    blurb:
+      "An on-host SRE agent that watches services and logs, pages only on real risk, then fixes common failures with runbooks — powered by local models behind a hard safety guard.",
+    points: [
+      "Telegram ChatOps for instant disk, service, CPU and SLA facts, plus scheduled health checks and auto-heal runbooks.",
+      "Harm detection, log clustering, anomaly scoring, root-cause analysis and trend prediction over local telemetry.",
+      "Deterministic Python sudo guard blocks destructive commands even when the model or a human approver tries to force them.",
+      "Local OmniRoute LLM gateway, Docker Postgres memory, PM2 and systemd boot with a one-minute watchdog.",
+    ],
+    tags: ["Python", "Local LLMs", "Telegram Bot", "Docker", "PostgreSQL", "systemd"],
+    demo: true,
+  },
   {
     title: "Biosensor BLE & Wi-Fi Automation Framework",
     subtitle: "LifeSignals · wearable biosensors",
     kind: "Work",
     icon: "radio",
+    visual: "wireless",
     blurb:
       "The complete BLE and Wi-Fi automation suite for wearable biosensors, covering connectivity, streaming integrity and wireless security.",
     points: [
@@ -242,6 +390,7 @@ export const projects: Project[] = [
     subtitle: "Gems Setra · Streamlit + MQTT",
     kind: "Work",
     icon: "chart",
+    visual: "telemetry",
     blurb:
       "Web-based IoT telemetry dashboard to configure, simulate, validate and securely publish device telemetry.",
     points: [
@@ -251,36 +400,6 @@ export const projects: Project[] = [
       "Containerised the application with Docker for consistent, cloud-ready deployment.",
     ],
     tags: ["Streamlit", "MQTT TLS/PEM", "Docker", "Multi-user auth"],
-  },
-  {
-    title: "Sentinel — Autonomous AI SRE Agent",
-    subtitle: "Independent · local LLMs on Linux",
-    kind: "Independent",
-    icon: "brain",
-    blurb:
-      "Autonomous AI agent for incident response, root cause analysis and auto-healing on Linux infrastructure — inference stays on-premise.",
-    points: [
-      "Architected an autonomous AI SRE agent using local LLMs (via OmniRoute) to automate incident response, conduct root cause analysis and execute auto-healing runbooks, significantly reducing MTTR.",
-      "Engineered a ChatOps interface over Telegram plus a custom React web console for real-time, AI-assisted infrastructure management, log analysis and anomaly detection.",
-      "Implemented a deterministic sudo command guard that blocks destructive actions while still allowing AI-driven remediation, enabling hands-off operation with zero manual intervention.",
-      "Kept inference fully on-premise with locally hosted models, so system logs and infrastructure telemetry never leave the host — no per-token cost and no external data exposure.",
-    ],
-    tags: ["Local LLMs", "ChatOps", "React", "Anomaly detection"],
-  },
-  {
-    title: "AI-Powered Expense Tracker",
-    subtitle: "Independent · PostgreSQL, Vercel AI SDK, Gemini",
-    kind: "Independent",
-    icon: "database",
-    blurb:
-      "Zero-touch personal finance pipeline that turns bank alert emails into categorised, queryable transactions.",
-    points: [
-      "Engineered an automated data pipeline that monitors Gmail for bank alerts and categorises transactions automatically, eliminating manual data entry.",
-      "Integrated the Gemini LLM through the Vercel AI SDK to parse unstructured email text, with strict Zod schema validation guaranteeing database-safe, consistently formatted output.",
-      "Built a high-performance dashboard on Next.js 16 (App Router) and Tailwind CSS over PostgreSQL managed with Prisma, with category-wise and month-on-month spend views.",
-      "Deployed on Vercel with idempotent ingestion, so re-processed emails never create duplicate transactions.",
-    ],
-    tags: ["Next.js 16", "Vercel AI SDK", "Prisma", "Zod"],
   },
 ];
 

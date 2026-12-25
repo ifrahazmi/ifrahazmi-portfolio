@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import {
   Award,
+  Bot,
   Brain,
   Briefcase,
   ClipboardCheck,
@@ -8,9 +9,13 @@ import {
   Code2,
   Cpu,
   Database,
+  Fish,
   GraduationCap,
   LineChart,
+  Mail,
+  MessageCircle,
   Monitor,
+  MoonStar,
   Network,
   Radio,
   Server,
@@ -18,6 +23,8 @@ import {
   Sparkles,
   SquareTerminal,
   TerminalSquare,
+  Wallet,
+  Waypoints,
 } from "lucide-react";
 
 /** Icon renderer used by stats / highlights / timeline entries. */
@@ -41,6 +48,13 @@ export function FeatureIcon({ name, className }: { name: string; className?: str
     monitor: <Monitor className={className} />,
     clipboard: <ClipboardCheck className={className} />,
     "square-terminal": <SquareTerminal className={className} />,
+    mail: <Mail className={className} />,
+    "message-circle": <MessageCircle className={className} />,
+    route: <Waypoints className={className} />,
+    moon: <MoonStar className={className} />,
+    fish: <Fish className={className} />,
+    wallet: <Wallet className={className} />,
+    bot: <Bot className={className} />,
   };
   return <>{map[name] ?? <Sparkles className={className} />}</>;
 }
