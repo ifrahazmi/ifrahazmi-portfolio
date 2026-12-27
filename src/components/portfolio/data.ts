@@ -10,14 +10,14 @@ export const profile = {
   ],
   headline: "I break hardware on purpose — so it never breaks in the field.",
   summary:
-    "Automation Test Engineer with 5+ years architecting and owning Python automation frameworks across embedded instruments, industrial (OT) networks, wireless medical devices and web/desktop applications. Currently building Robot Framework automation for SCPI-controlled precision pressure controllers and validating an AI-driven OT cybersecurity appliance on NVIDIA edge compute.",
+    "Automation Test Engineer with 6+ years architecting and owning Python automation frameworks across embedded instruments, industrial (OT) networks, wireless medical devices and web/desktop applications. Currently building Robot Framework automation for SCPI-controlled precision pressure controllers and validating an AI-driven OT cybersecurity appliance on NVIDIA edge compute.",
   email: "ifrahazmi@live.com",
   phone: "+91 8709318232",
   location: "Bengaluru, India",
   company: "Utthunga Technologies Pvt. Ltd.",
   companyShort: "Utthunga Technologies",
   client: "Client: Belden",
-  years: "5+",
+  years: "6+",
   resume: "/Ifrah_Azmi_Resume_Updated.pdf",
   photo: "/profile.jpg",
   links: {
@@ -80,7 +80,7 @@ export const marqueeItems = [
 ] as const;
 
 export const stats = [
-  { value: 5, suffix: "+", label: "Years of experience", hint: "Embedded · OT · Wireless", icon: "clock" },
+  { value: 6, suffix: "+", label: "Years of experience", hint: "Embedded · OT · Wireless", icon: "clock" },
   { value: 4, suffix: "", label: "Automation frameworks owned", hint: "Robot Framework · PyTest · Squish", icon: "code" },
   { value: 40, suffix: "%", label: "Less manual test design", hint: "AI test-case generation", icon: "sparkles" },
   { value: 4, suffix: "hrs", label: "Nightly regression cycle", hint: "Down from ~2 manual days", icon: "radio" },

@@ -12,7 +12,7 @@ export const faqs: FaqItem[] = [
   {
     question: "Who is Ifrahuddin Azmi?",
     answer:
-      "Ifrahuddin Azmi is an Automation Test Engineer based in Bengaluru, India, with 5+ years of experience building Python and Robot Framework automation for embedded instruments, industrial OT networks, wireless medical devices and web applications.",
+      "Ifrahuddin Azmi is an Automation Test Engineer based in Bengaluru, India, with 6+ years of experience building Python and Robot Framework automation for embedded instruments, industrial OT networks, wireless medical devices and web applications.",
   },
   {
     question: "What is NexMessage?",

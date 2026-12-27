@@ -104,7 +104,7 @@ export function Experience() {
         <Reveal>
           <SectionHeading
             eyebrow="Journey"
-            title="Five years of instruments, protocols and test rigs"
+            title="Six years of instruments, protocols and test rigs"
             description="From clinical calibration benches to SCPI-controlled pressure controllers and industrial OT security — each step sharpened how I validate hardware."
           />
         </Reveal>

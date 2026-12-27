@@ -7,7 +7,7 @@
 - Name: Ifrahuddin Azmi (also written Ifrah Azmi)
 - Role: Automation Test Engineer at Utthunga Technologies Pvt. Ltd. (client: Belden)
 - Location: Bengaluru, India
-- Experience: 5+ years
+- Experience: 6+ years
 - Email: ifrahazmi@live.com
 - Website: https://www.ifrahazmi.co.uk
 - GitHub: https://github.com/ifrahazmi
