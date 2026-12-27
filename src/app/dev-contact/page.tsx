@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Developer contact — embeddable widget",
   description:
     "A drop-in developer contact form: Shadow-DOM isolated, animated, and backed by /api/dev-contact. Embed it on any site you ship.",
-  robots: { index: false, follow: false },
+  robots: { index: false, follow: false, noarchive: true, nosnippet: true, noimageindex: true },
 };
 
 const snippet = `<!-- 1 · load the widget once -->

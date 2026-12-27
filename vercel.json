@@ -3,5 +3,13 @@
   "framework": "nextjs",
   "buildCommand": "npm run build",
   "installCommand": "npm ci",
-  "regions": ["bom1"]
+  "regions": ["bom1"],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.ifrahazmi.co.uk" }],
+      "destination": "https://ifrahazmi.co.uk/:path*",
+      "permanent": true
+    }
+  ]
 }

@@ -1,14 +1,36 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
+# Public portfolio: https://ifrahazmi.co.uk
+# Private routes: /api/ and /dev-contact (also sent with X-Robots-Tag: noindex)
 
 User-agent: *
 Allow: /
+Allow: /_next/static/
+Allow: /projects/
+Allow: /profile.jpg
+Allow: /og-image.png
+Allow: /favicon.ico
+Allow: /icon-192.png
+Allow: /icon-512.png
+Allow: /apple-touch-icon.png
+Allow: /site.webmanifest
+Allow: /llms.txt
+Allow: /sitemap.xml
+Disallow: /api/
+Disallow: /dev-contact
+
+# AI search and citation crawlers: public pages only.
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /dev-contact
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /dev-contact
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /dev-contact
+
+Sitemap: https://ifrahazmi.co.uk/sitemap.xml

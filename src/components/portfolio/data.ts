@@ -30,6 +30,16 @@ export const profile = {
   },
 } as const;
 
+/** Flagship product highlighted on the home page, in schema and in llms.txt. */
+export const nexMessage = {
+  name: "NexMessage",
+  alternateName: "NexMail",
+  url: "https://nexmail.ifrahazmi.co.uk",
+  tagline: "Self-hosted email, workspace & AI platform",
+  description:
+    "A sovereign alternative to Google Workspace and Microsoft 365 — webmail, cloud drive, calendar, booking, backups and an AI assistant in one self-hosted stack.",
+} as const;
+
 export const navItems = [
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
@@ -275,6 +285,7 @@ export const projects: Project[] = [
       "Multi-tier licensing, whitelabel branding, spam protection and a super-admin control plane with backups.",
     ],
     tags: ["TypeScript", "Cloudflare Workers", "D1 · Postgres · MySQL", "Drizzle ORM", "SMTP", "Docker"],
+    links: [{ label: "Visit nexmail.ifrahazmi.co.uk", href: nexMessage.url, icon: "external" }],
     demo: true,
   },
   {

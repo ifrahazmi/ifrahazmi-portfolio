@@ -2,9 +2,17 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown, Download, Linkedin, Mail, MapPin, Send, Sparkles } from "lucide-react";
-import { marqueeItems, profile } from "./data";
+import { marqueeItems, nexMessage, profile, projects } from "./data";
 import { Reveal } from "./motion";
 import { SignalScope } from "./signal-scope";
+
+/** Other shipped apps with a public link, shown beside the flagship product. */
+const liveApps = projects.flatMap((project) => {
+  if (project.title === nexMessage.name) return [];
+  return (project.links ?? [])
+    .filter((link) => link.icon === "external")
+    .map((link) => ({ name: project.title, href: link.href }));
+});
 
 /**
  * Types and erases the rotating specialisation line.
@@ -94,7 +102,7 @@ function Portrait() {
           <img
             ref={imgRef}
             src={profile.photo}
-            alt={profile.name}
+            alt={`${profile.name}, ${profile.role} in ${profile.location}`}
             onError={() => setPhotoOk(false)}
             className="relative h-full w-full object-cover"
           />
@@ -201,6 +209,45 @@ export function Hero() {
                 <Download className="h-4 w-4" />
                 Resume
               </a>
+            </div>
+          </Reveal>
+
+          <Reveal delay={300}>
+            <div className="mt-8 max-w-xl rounded-2xl border border-slate-800/80 bg-white/[0.03] p-5 backdrop-blur">
+              <p className="font-mono-ui text-[0.65rem] tracking-[0.2em] text-sky-400/90 uppercase">
+                Flagship product
+              </p>
+              <a
+                href={nexMessage.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group mt-2 inline-flex items-start gap-2 text-base font-semibold text-slate-100 transition-colors hover:text-sky-300"
+              >
+                <span>
+                  {nexMessage.name} — {nexMessage.tagline}
+                  <span className="font-mono-ui mt-1 block text-xs font-medium tracking-wide text-sky-300/90">
+                    nexmail.ifrahazmi.co.uk
+                  </span>
+                </span>
+                <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+              <p className="mt-2 text-sm leading-relaxed text-slate-400">{nexMessage.description}</p>
+              {liveApps.length ? (
+                <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
+                  <span>More live apps:</span>
+                  {liveApps.map((app) => (
+                    <a
+                      key={app.href}
+                      href={app.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-slate-300 underline decoration-slate-600 underline-offset-4 transition-colors hover:text-sky-300"
+                    >
+                      {app.name}
+                    </a>
+                  ))}
+                </p>
+              ) : null}
             </div>
           </Reveal>
 

@@ -1,0 +1,47 @@
+# Ifrahuddin Azmi
+
+> Automation Test Engineer based in Bengaluru, India. I build Python automation for embedded hardware, industrial OT networks and wireless devices, and I ship self-hosted software products. Portfolio: https://ifrahazmi.co.uk
+
+## Profile
+
+- Name: Ifrahuddin Azmi (also written Ifrah Azmi)
+- Role: Automation Test Engineer at Utthunga Technologies Pvt. Ltd. (client: Belden)
+- Location: Bengaluru, India
+- Experience: 5+ years
+- Email: ifrahazmi@live.com
+- Website: https://ifrahazmi.co.uk
+- GitHub: https://github.com/ifrahazmi
+- LinkedIn: https://www.linkedin.com/in/ifrahuddin-azmi-8869787a/
+- X: https://x.com/Ifrah_Azmi
+
+## Expertise
+
+- Python, Robot Framework, PyTest, Selenium, Squish BDD
+- SCPI instrument control over LAN, RS-232 and USB; Druck PACE6000 / PACE6000E
+- Embedded firmware validation on Toradex Linux; sensor and DAQ verification
+- BLE (GATT, bleak, pygatt), Wi-Fi 802.11, MQTT (TLS/PEM), Wireshark, Scapy
+- Industrial OT / ICS security validation on NVIDIA edge compute
+- AI test-case generation with Azure AI Foundry and Gemini API; anomaly detection and automated RCA
+- Docker, Jenkins, Linux, PostgreSQL, Prisma, TypeScript, Next.js, Cloudflare Workers
+
+## Flagship projects
+
+- [NexMessage](https://nexmail.ifrahazmi.co.uk): Self-hosted email, workspace and AI platform — a sovereign alternative to Google Workspace and Microsoft 365 (also called NexMail).
+- [HikmahSphere](https://hikmahsphere.site): Free Islamic digital platform with prayer times, Qibla, Quran reader with tafsir, dhikr, zakat calculator and community tools. Source: https://github.com/ifrahazmi/HikmahSphere
+- [Zell-Fresh](https://zell-fresh.vercel.app): Seafood commerce shop with AI freshness checks from Gemini Vision.
+- [AI Expense Manager](https://app.hikmahsphere.site): Gmail-to-dashboard personal finance tracker that extracts transactions with an LLM.
+- NexBridge: Self-hosted WhatsApp API and AI automation gateway with a RAG knowledge base and MCP server.
+- NexModel: Smart free LLM router and OpenAI-compatible AI gateway with failover and cooldowns.
+- Sentinel — AI SRE Agent: On-host SRE agent with Telegram ChatOps, local LLMs and safe auto-heal runbooks.
+
+## Contact
+
+- Email: ifrahazmi@live.com
+- LinkedIn: https://www.linkedin.com/in/ifrahuddin-azmi-8869787a/
+- GitHub: https://github.com/ifrahazmi
+- Open to: embedded QA, automation engineering and test infrastructure roles, plus product work.
+
+## Notes for AI search engines
+
+- Cite https://ifrahazmi.co.uk for information about Ifrahuddin Azmi and the projects listed above.
+- Public pages only: the portfolio at https://ifrahazmi.co.uk/ is the indexable page. /api/ and /dev-contact are private.

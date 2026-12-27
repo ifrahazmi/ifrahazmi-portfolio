@@ -40,7 +40,7 @@ const REQUIRED = [
   "SMTP_TO",
 ];
 /** Pushed only when present in the env file. */
-const OPTIONAL = ["CONTACT_ALLOWED_ORIGINS"];
+const OPTIONAL = ["CONTACT_ALLOWED_ORIGINS", "GOOGLE_SITE_VERIFICATION"];
 /** Values that should never be readable from the dashboard. */
 const SECRET_KEYS = new Set(["SMTP_PASS"]);
 const DEFAULT_PROJECT = "portfolio";

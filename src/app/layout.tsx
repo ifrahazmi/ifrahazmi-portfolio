@@ -2,6 +2,14 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
+import {
+  SITE_APPLICATION_NAME,
+  SITE_DESCRIPTION,
+  SITE_KEYWORDS,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+} from "@/lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,38 +26,34 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
 });
 
-const tagline = "Automation Test Engineer | Embedded, Industrial (OT) & AI Automation";
-const description =
-  "Automation Test Engineer with 5+ years building Python and Robot Framework automation for embedded instruments, industrial (OT) networks and wireless medical devices — SCPI precision instruments, BLE/Wi-Fi protocol validation, AI test-case generation and OT security testing.";
-
+/**
+ * Site-wide defaults. Page-level metadata (title, description, canonical,
+ * Open Graph, Twitter) comes from buildMetadata() in src/lib/seo.ts.
+ */
 export const metadata: Metadata = {
-  title: `Ifrahuddin Azmi | ${tagline}`,
-  description,
-  keywords: [
-    "Ifrahuddin Azmi",
-    "Automation Test Engineer",
-    "Robot Framework",
-    "Python",
-    "SCPI",
-    "BLE",
-    "Wi-Fi",
-    "OT security",
-    "Embedded testing",
-    "Azure AI Foundry",
-    "Wireshark",
-    "Scapy",
-  ],
-  authors: [{ name: "Ifrahuddin Azmi" }],
-  openGraph: {
-    title: `Ifrahuddin Azmi | ${tagline}`,
-    description,
-    type: "website",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  twitter: {
-    card: "summary_large_image",
-    title: `Ifrahuddin Azmi | ${tagline}`,
-    description,
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_APPLICATION_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  keywords: [...SITE_KEYWORDS],
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
+  manifest: "/site.webmanifest",
+  verification: process.env.GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+    : undefined,
 };
 
 export default function RootLayout({
