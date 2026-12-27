@@ -117,21 +117,21 @@ test("X-Robots-Tag allowlist: public pages index, every private route is noindex
   }
 });
 
-test("www and HTTP requests redirect to https://ifrahazmi.co.uk", () => {
-  assert.equal(canonicalRedirectFor("www.ifrahazmi.co.uk", "https", "/", ""), `${SITE_URL}/`);
+test("apex and HTTP requests redirect to https://www.ifrahazmi.co.uk", () => {
+  assert.equal(canonicalRedirectFor("ifrahazmi.co.uk", "https", "/", ""), `${SITE_URL}/`);
   assert.equal(
-    canonicalRedirectFor("www.ifrahazmi.co.uk", "https", "/projects", "?a=1"),
+    canonicalRedirectFor("ifrahazmi.co.uk", "https", "/projects", "?a=1"),
     `${SITE_URL}/projects?a=1`,
   );
-  assert.equal(canonicalRedirectFor("ifrahazmi.co.uk", "http", "/", ""), `${SITE_URL}/`);
-  assert.equal(canonicalRedirectFor("ifrahazmi.co.uk", "https", "/", ""), null);
+  assert.equal(canonicalRedirectFor("www.ifrahazmi.co.uk", "http", "/", ""), `${SITE_URL}/`);
+  assert.equal(canonicalRedirectFor("www.ifrahazmi.co.uk", "https", "/", ""), null);
   assert.equal(canonicalRedirectFor("localhost:3000", "http", "/", ""), null);
   assert.equal(canonicalRedirectFor("ifrahazmi.vercel.app", "https", "/", ""), null);
 });
 
 test("robots.txt allows public pages and assets, blocks private routes, and lists the sitemap", () => {
   const text = readPublic("robots.txt");
-  assert.match(text, /^Sitemap: https:\/\/ifrahazmi\.co\.uk\/sitemap\.xml$/m);
+  assert.match(text, /^Sitemap: https:\/\/www\.ifrahazmi\.co\.uk\/sitemap\.xml$/m);
 
   const groups = parseRobots(text);
   const wildcard = groups.find((group) => group.agents.includes("*"));

@@ -3,8 +3,8 @@ import { canonicalRedirectFor, robotsHeaderFor } from "@/lib/seo";
 
 /**
  * Applies the X-Robots-Tag allowlist to every HTML route and API route, and
- * sends www / plain-HTTP requests for the portfolio host to the single
- * canonical origin (https://ifrahazmi.co.uk).
+ * sends bare-apex / plain-HTTP requests for the portfolio host to the single
+ * canonical origin (https://www.ifrahazmi.co.uk).
  *
  * Static files (anything with a file extension, plus /_next/static and
  * /_next/image) skip this middleware; they are assets, not pages.

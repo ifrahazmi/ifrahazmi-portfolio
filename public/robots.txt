@@ -1,4 +1,4 @@
-# Public portfolio: https://ifrahazmi.co.uk
+# Public portfolio: https://www.ifrahazmi.co.uk
 # Private routes: /api/ and /dev-contact (also sent with X-Robots-Tag: noindex)
 
 User-agent: *
@@ -33,4 +33,4 @@ Allow: /
 Disallow: /api/
 Disallow: /dev-contact
 
-Sitemap: https://ifrahazmi.co.uk/sitemap.xml
+Sitemap: https://www.ifrahazmi.co.uk/sitemap.xml

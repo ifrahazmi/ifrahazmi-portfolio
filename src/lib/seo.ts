@@ -3,15 +3,16 @@ import { nexMessage, profile, projects, type Project } from "../components/portf
 import { faqs } from "./faq";
 
 /**
- * Central SEO configuration for https://ifrahazmi.co.uk.
+ * Central SEO configuration for https://www.ifrahazmi.co.uk.
  *
  * Everything that search engines read — metadata, robots headers, sitemap
  * entries, JSON-LD and llms.txt — takes its facts from here or from data.ts,
  * so a change to a name, link or project lands everywhere at once.
  */
 
-export const SITE_URL = "https://ifrahazmi.co.uk";
-export const CANONICAL_HOST = "ifrahazmi.co.uk";
+export const SITE_URL = "https://www.ifrahazmi.co.uk";
+export const CANONICAL_HOST = "www.ifrahazmi.co.uk";
+export const APEX_HOST = "ifrahazmi.co.uk";
 export const SITE_NAME = "Ifrahuddin Azmi";
 export const SITE_EMAIL = profile.email;
 export const SITE_TWITTER = "@Ifrah_Azmi";
@@ -24,7 +25,7 @@ export const OG_IMAGE = {
   path: "/og-image.png",
   width: 1200,
   height: 630,
-  alt: "Ifrahuddin Azmi — Automation Test Engineer and builder of NexMessage. Portfolio at ifrahazmi.co.uk.",
+  alt: "Ifrahuddin Azmi — Automation Test Engineer and builder of NexMessage. Portfolio at www.ifrahazmi.co.uk.",
 } as const;
 
 export const SITE_KEYWORDS = [
@@ -149,9 +150,10 @@ export function robotsHeaderFor(pathname: string): string {
 }
 
 /**
- * Returns the canonical https://ifrahazmi.co.uk URL when a request arrives on
- * www or plain HTTP for the portfolio host. Localhost and preview hosts are
- * left alone.
+ * Returns the canonical https://www.ifrahazmi.co.uk URL when a request arrives
+ * on the bare apex host or on plain HTTP for the portfolio host. Vercel
+ * redirects the bare apex to www, so www is the canonical origin. Localhost
+ * and preview hosts are left alone.
  */
 export function canonicalRedirectFor(
   host: string | null,
@@ -161,12 +163,12 @@ export function canonicalRedirectFor(
 ): string | null {
   const hostname = (host ?? "").split(":")[0].trim().toLowerCase();
   const isCanonical = hostname === CANONICAL_HOST;
-  const isWww = hostname === `www.${CANONICAL_HOST}`;
-  if (!isCanonical && !isWww) return null;
+  const isApex = hostname === APEX_HOST;
+  if (!isCanonical && !isApex) return null;
 
   const firstProto = (proto ?? "").split(",")[0].trim().toLowerCase();
   const isHttp = firstProto === "http";
-  if (!isWww && !isHttp) return null;
+  if (isCanonical && !isHttp) return null;
 
   const path = pathname.startsWith("/") ? pathname : `/${pathname}`;
   return `${SITE_URL}${path}${search}`;

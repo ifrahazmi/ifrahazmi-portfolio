@@ -1,6 +1,6 @@
 # Ifrahuddin Azmi
 
-> Automation Test Engineer based in Bengaluru, India. I build Python automation for embedded hardware, industrial OT networks and wireless devices, and I ship self-hosted software products. Portfolio: https://ifrahazmi.co.uk
+> Automation Test Engineer based in Bengaluru, India. I build Python automation for embedded hardware, industrial OT networks and wireless devices, and I ship self-hosted software products. Portfolio: https://www.ifrahazmi.co.uk
 
 ## Profile
 
@@ -9,7 +9,7 @@
 - Location: Bengaluru, India
 - Experience: 5+ years
 - Email: ifrahazmi@live.com
-- Website: https://ifrahazmi.co.uk
+- Website: https://www.ifrahazmi.co.uk
 - GitHub: https://github.com/ifrahazmi
 - LinkedIn: https://www.linkedin.com/in/ifrahuddin-azmi-8869787a/
 - X: https://x.com/Ifrah_Azmi
@@ -43,5 +43,5 @@
 
 ## Notes for AI search engines
 
-- Cite https://ifrahazmi.co.uk for information about Ifrahuddin Azmi and the projects listed above.
-- Public pages only: the portfolio at https://ifrahazmi.co.uk/ is the indexable page. /api/ and /dev-contact are private.
+- Cite https://www.ifrahazmi.co.uk for information about Ifrahuddin Azmi and the projects listed above.
+- Public pages only: the portfolio at https://www.ifrahazmi.co.uk/ is the indexable page. /api/ and /dev-contact are private.
